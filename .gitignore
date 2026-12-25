@@ -4,3 +4,7 @@ dist/
 data/uploads/*
 !data/uploads/.gitkeep
 data/hunts/*.json
+data/profile.json
+data/wardrobe.json
+data/watches.json
+data/brandSizes.json

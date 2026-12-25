@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { scoreCandidate, type CandidateScore } from './scoring';
-import type { Candidate, CandidateStatus, Hunt, Profile, WardrobeItem } from './types';
+import { applyBrandChart, buildFeedback, scoreCandidate, type CandidateScore } from './scoring';
+import { previousWatchUrls } from './watches';
+import type { BrandSizeEntry, Candidate, CandidateStatus, Hunt, Profile, WardrobeItem } from './types';
 
 type Filter = 'active' | 'all' | 'preferred' | 'dismissed' | 'new';
 
@@ -14,29 +15,39 @@ export default function HuntsView({
   profile,
   wardrobe,
   hunts,
+  brandSizes,
   onStatus,
 }: {
   profile: Profile;
   wardrobe: WardrobeItem[];
   hunts: Hunt[];
+  brandSizes: BrandSizeEntry[];
   onStatus: (huntId: string, itemId: string, status: CandidateStatus) => Promise<void>;
 }) {
   const [huntId, setHuntId] = useState<string>(hunts[0]?.id ?? '');
   const [filter, setFilter] = useState<Filter>('active');
   const [minScore, setMinScore] = useState(0);
+  const [hideDupes, setHideDupes] = useState(false);
 
   useEffect(() => {
     if (hunts.length > 0 && !hunts.some((h) => h.id === huntId)) setHuntId(hunts[0].id);
   }, [hunts, huntId]);
 
   const hunt = hunts.find((h) => h.id === huntId);
+  const feedback = useMemo(() => buildFeedback(hunts), [hunts]);
+  const prior = useMemo(() => hunts.filter((h) => h.id !== huntId).flatMap((h) => h.items), [hunts, huntId]);
+  const priorUrls = useMemo(() => (hunt ? previousWatchUrls(hunts, hunt) : new Set<string>()), [hunts, hunt]);
 
   const scored = useMemo(() => {
     if (!hunt) return [];
     return hunt.items
-      .map((item) => ({ item, score: scoreCandidate(item, profile, wardrobe) }))
+      .map((raw) => {
+        const item = applyBrandChart(raw, brandSizes);
+        const score = scoreCandidate(item, profile, wardrobe, { feedback, prior });
+        return { item, score, isNew: !!hunt.watchId && !!raw.url && !priorUrls.has(raw.url) };
+      })
       .sort((a, b) => b.score.total - a.score.total);
-  }, [hunt, profile, wardrobe]);
+  }, [hunt, profile, wardrobe, brandSizes, feedback, prior, priorUrls]);
 
   const visible = scored.filter(({ item, score }) => {
     const status = item.status ?? 'new';
@@ -45,8 +56,11 @@ export default function HuntsView({
     if (filter === 'preferred' && status !== 'preferred') return false;
     if (filter === 'dismissed' && status !== 'dismissed') return false;
     if (filter === 'new' && status !== 'new') return false;
+    if (hideDupes && score.duplicates.length > 0) return false;
     return score.total >= minScore;
   });
+  const dupeCount = scored.filter((s) => s.score.duplicates.length > 0).length;
+  const newCount = scored.filter((s) => s.isNew).length;
 
   if (hunts.length === 0) {
     return (
@@ -101,16 +115,21 @@ export default function HuntsView({
             Min score
             <input type="number" min={0} max={100} step={5} value={minScore} onChange={(e) => setMinScore(Number(e.target.value) || 0)} />
           </label>
+          <label className="inline" style={{ alignSelf: 'flex-end' }}>
+            <input type="checkbox" checked={hideDupes} onChange={(e) => setHideDupes(e.target.checked)} />
+            hide similar/seen ({dupeCount})
+          </label>
         </div>
       </section>
 
       <p className="hint">
-        {visible.length} of {scored.length} items shown · scores recompute live from your profile and wardrobe.
+        {visible.length} of {scored.length} items shown{newCount ? ` · ${newCount} new since last run of this watch` : ''} · scores recompute live from your profile, wardrobe, feedback and
+        brand size library.
       </p>
 
       <div className="cards hunt-cards">
-        {visible.map(({ item, score }) => (
-          <CandidateCard key={item.id} item={item} score={score} huntId={huntId} onStatus={onStatus} />
+        {visible.map(({ item, score, isNew }) => (
+          <CandidateCard key={item.id} item={item} score={score} huntId={huntId} onStatus={onStatus} isNew={isNew} />
         ))}
       </div>
     </div>
@@ -122,11 +141,13 @@ function CandidateCard({
   score,
   huntId,
   onStatus,
+  isNew,
 }: {
   item: Candidate;
   score: CandidateScore;
   huntId: string;
   onStatus: (huntId: string, itemId: string, status: CandidateStatus) => Promise<void>;
+  isNew: boolean;
 }) {
   const status = item.status ?? 'new';
   const badgeClass = score.total >= 70 ? 'hi' : score.total >= 45 ? 'mid' : 'low';
@@ -160,11 +181,18 @@ function CandidateCard({
           </div>
         </div>
         <p className="meta">
-          {[item.brand, item.sizeLabel && `size ${item.sizeLabel}`, `${item.price} ${item.currency ?? 'EUR'}`, item.condition, item.sellerRating != null && `seller ${item.sellerRating}★`]
+          {[
+            item.brand,
+            item.sizeLabel && `size ${item.sizeLabel}`,
+            `${item.price} ${item.currency ?? 'EUR'}${item.shipping != null ? ` (+${item.shipping} € ship)` : ''}`,
+            item.condition,
+            item.sellerRating != null && `seller ${item.sellerRating}★`,
+          ]
             .filter(Boolean)
             .join(' · ')}
         </p>
         <div className="chips">
+          {isNew && <span className="chip new-chip">NEW</span>}
           <span className={`chip fit-${score.fit.verdict}`}>{FIT_LABEL[score.fit.verdict]}</span>
           {item.colour && <span className="tag">{item.colour}</span>}
           {score.style.colour === 'liked' && <span className="chip good">liked colour</span>}
@@ -189,6 +217,16 @@ function CandidateCard({
           {score.upgrades.map((u) => (
             <li key={`u${u.name}`} className="good-line">
               {u.reason}
+            </li>
+          ))}
+          {score.feedback.notes.map((n, i) => (
+            <li key={`fb${i}`} className={score.feedback.points >= 0 ? 'good-line' : 'bad-line'}>
+              {n}
+            </li>
+          ))}
+          {score.duplicates.map((d) => (
+            <li key={d} className="bad-line">
+              {d}
             </li>
           ))}
           {score.flags.map((f) => (

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 — Atelier</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:#141414; font-family: 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  header { display:flex; align-items:center; padding:26px 56px; border-bottom:1px solid #ececec; gap:36px; }
+  header h1 { font-size:15px; font-weight:500; letter-spacing:.22em; margin:0; }
+  nav { display:flex; gap:28px; }
+  nav a { font-size:12.5px; color:#9a9a9a; text-decoration:none; letter-spacing:.02em; }
+  nav a.on { color:#141414; }
+  .top { margin-left:auto; font-size:12px; color:#9a9a9a; }
+  .wrap { max-width:1240px; margin:0 auto; padding:46px 56px 90px; display:grid; grid-template-columns: 1.15fr 1fr; gap:56px; }
+  .list-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:26px; }
+  .list-head h2 { font-size:26px; font-weight:400; letter-spacing:-.01em; margin:0; }
+  .list-head span { font-size:12px; color:#9a9a9a; }
+  .filters { display:flex; gap:22px; padding-bottom:18px; margin-bottom:6px; border-bottom:1px solid #ececec; font-size:12.5px; color:#9a9a9a; }
+  .filters b { color:#141414; font-weight:500; }
+  .row { display:grid; grid-template-columns: 64px 1fr auto; gap:16px; align-items:center; padding:16px 2px; border-bottom:1px solid #f1f1f1; cursor:pointer; }
+  .row.sel { background:#fafafa; }
+  .row img { width:64px; height:80px; object-fit:cover; display:block; filter:saturate(.8); }
+  .row h3 { font-size:14px; font-weight:500; margin:0 0 3px; }
+  .row p { margin:0; font-size:12px; color:#9a9a9a; }
+  .pts { font-size:13px; font-variant-numeric: tabular-nums; }
+  .detail { position:sticky; top:36px; align-self:start; }
+  .detail .big { width:100%; aspect-ratio:4/5; object-fit:cover; background:#f4f4f4; }
+  .detail h2 { font-size:24px; font-weight:400; margin:22px 0 4px; }
+  .detail .sub { font-size:13px; color:#9a9a9a; margin:0 0 20px; }
+  .detail .price { font-size:16px; margin:0 0 18px; }
+  dl { display:grid; grid-template-columns: 110px 1fr; gap:9px 14px; font-size:13px; margin:0 0 22px; }
+  dt { color:#9a9a9a; }
+  dd { margin:0; }
+  .good { color:#2e6b3f; } .warn { color:#9a6414; }
+  .actions { display:flex; gap:10px; }
+  .actions button { font:inherit; font-size:13px; padding:11px 22px; border:1px solid #141414; background:#141414; color:#fff; border-radius:0; cursor:pointer; }
+  .actions button.ghost { background:#fff; color:#141414; }
+  .outfit { grid-column:1/-1; border-top:1px solid #ececec; padding-top:38px; }
+  .outfit h2 { font-size:20px; font-weight:400; margin:0 0 18px; }
+  .strip { display:grid; grid-template-columns: repeat(4, 1fr); gap:18px; max-width:760px; }
+  .strip img { width:100%; aspect-ratio:4/5; object-fit:cover; filter:saturate(.8); }
+  .strip p { font-size:11.5px; color:#9a9a9a; margin:7px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CANUT</h1>
+  <nav><a class="on" href="#">Hunt</a><a href="#">Wardrobe</a><a href="#">Outfits</a><a href="#">Profile</a></nav>
+  <span class="top">Hunt 01 · 20 finds · ≤ 40 €</span>
+</header>
+<div class="wrap">
+  <section>
+    <div class="list-head"><h2>Finds</h2><span>sorted by score</span></div>
+    <div class="filters"><b>All 20</b><span>Outerwear</span><span>Knitwear</span><span>Shirts</span><span>Shoes</span><span>Preferred</span><span>Hide seen</span></div>
+    <div class="row sel"><img src="/uploads/hunt-11261742544.webp" alt=""><div><h3>L.L.Bean Commando merino sweater</h3><p>L.L.Bean · S · navy · 39 €</p></div><div class="pts">100</div></div>
+    <div class="row"><img src="/uploads/hunt-11276604972.webp" alt=""><div><h3>New Balance 1000</h3><p>New Balance · 41.5 · black · 15 €</p></div><div class="pts">93</div></div>
+    <div class="row"><img src="/uploads/hunt-11287037611.webp" alt=""><div><h3>Brooks Brothers 346 oxford</h3><p>Brooks Brothers · S · light blue · 17 €</p></div><div class="pts">88</div></div>
+    <div class="row"><img src="/uploads/hunt-11046983982.webp" alt=""><div><h3>Vans Rowley Classic</h3><p>Vans · 41 · green · 34 €</p></div><div class="pts">88</div></div>
+    <div class="row"><img src="/uploads/hunt-11301645325.webp" alt=""><div><h3>Grey ribbed cardigan</h3><p>Vintage · M · grey · 29.99 €</p></div><div class="pts">80</div></div>
+    <div class="row"><img src="/uploads/hunt-11137500653.webp" alt=""><div><h3>Carhartt WIP Michigan Chore Coat</h3><p>Carhartt WIP · M · black · 33.50 €</p></div><div class="pts">68</div></div>
+  </section>
+  <section class="detail">
+    <img class="big" src="/uploads/hunt-11261742544.webp" alt="">
+    <h2>L.L.Bean Commando merino sweater</h2>
+    <p class="sub">L.L.Bean · size S · navy · Très bon état</p>
+    <p class="price">39 € <span style="color:#9a9a9a;font-size:12px">· score 100</span></p>
+    <dl>
+      <dt>Fit</dt><dd class="good">Good — chest 11 cm ease, shoulders 44, sleeve 62</dd>
+      <dt>Source</dt><dd>Seller measurements</dd>
+      <dt>Style</dt><dd>Ivy / preppy · Americana / vintage · 90s minimal</dd>
+      <dt>Wardrobe</dt><dd>Pairs with corduroy &amp; cargo trousers; alternative to zip sweatshirt</dd>
+    </dl>
+    <div class="actions"><button>Prefer</button><button class="ghost">Dismiss</button><button class="ghost">Open on Vinted ↗</button></div>
+  </section>
+  <section class="outfit">
+    <h2>Assembled — 100% your wardrobe</h2>
+    <div class="strip">
+      <div><img src="/uploads/wardrobe-blouson-beige.jpg" alt=""><p>Outerwear · owned</p></div>
+      <div><img src="/uploads/wardrobe-airism-white.jpg" alt=""><p>Top · owned</p></div>
+      <div><img src="/uploads/wardrobe-cargo-olive.jpg" alt=""><p>Bottom · owned</p></div>
+      <div><img src="/uploads/wardrobe-converse-chuck-hi.jpg" alt=""><p>Shoes · owned</p></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

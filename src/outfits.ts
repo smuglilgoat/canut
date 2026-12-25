@@ -1,4 +1,4 @@
-import { categoryGroup, matchedStyleIds, scoreCandidate, type CategoryGroup } from './scoring';
+import { categoryGroup, matchedStyleIds, scoreCandidate, type CategoryGroup, type Feedback } from './scoring';
 import type { Candidate, Profile, WardrobeItem } from './types';
 
 export type OutfitSlot = 'outer' | 'top' | 'bottom' | 'shoes';
@@ -48,7 +48,7 @@ const hasAvoided = (colour: string, avoided: string[]) => {
 
 type Pooled = { piece: OutfitPiece; colour: string; styleIds: string[] };
 
-export function buildOutfits(profile: Profile, wardrobe: WardrobeItem[], huntItems: Candidate[], limit = 12): OutfitSuggestion[] {
+export function buildOutfits(profile: Profile, wardrobe: WardrobeItem[], huntItems: Candidate[], limit = 12, feedback?: Feedback): OutfitSuggestion[] {
   const weights = new Map(profile.styles.filter((s) => s.weight > 0).map((s) => [s.id, s.weight]));
   const names = new Map(profile.styles.map((s) => [s.id, s.name]));
   const slots: Record<OutfitSlot, Pooled[]> = { outer: [], top: [], bottom: [], shoes: [] };
@@ -74,7 +74,7 @@ export function buildOutfits(profile: Profile, wardrobe: WardrobeItem[], huntIte
   for (const c of huntItems) {
     const slot = SLOT_OF[categoryGroup(c.category ?? '')];
     if (!slot) continue;
-    const sc = scoreCandidate(c, profile, wardrobe);
+    const sc = scoreCandidate(c, profile, wardrobe, { feedback });
     if (sc.fit.verdict === 'off') continue;
     slots[slot].push({
       piece: {

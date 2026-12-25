@@ -4,7 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { createServer as createViteServer } from 'vite';
-import type { Candidate, Hunt, HuntParams, Profile, WardrobeItem } from '../src/types';
+import type { BrandSizeEntry, Candidate, Hunt, HuntParams, Profile, WardrobeItem, Watch } from '../src/types';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const ROOT = process.cwd();
@@ -12,6 +12,12 @@ const DATA = path.join(ROOT, 'data');
 const UPLOADS = path.join(DATA, 'uploads');
 const HUNTS = path.join(DATA, 'hunts');
 for (const dir of [DATA, UPLOADS, HUNTS]) fs.mkdirSync(dir, { recursive: true });
+// personal data files are gitignored; seed them from the committed examples on first run
+for (const f of ['profile.json', 'wardrobe.json', 'watches.json', 'brandSizes.json']) {
+  const dest = path.join(DATA, f);
+  const seed = path.join(DATA, f.replace('.json', '.example.json'));
+  if (!fs.existsSync(dest) && fs.existsSync(seed)) fs.copyFileSync(seed, dest);
+}
 
 const emptyProfile: Profile = {
   measurements: {},
@@ -107,17 +113,67 @@ app.delete('/api/wardrobe/:id', (req, res) => {
 // Hunts
 app.get('/api/hunts', (_req, res) => res.json(listHunts()));
 app.post('/api/hunts/import', (req, res) => {
-  const body = req.body as { title?: string; params?: HuntParams; items?: Candidate[] };
+  const body = req.body as { title?: string; params?: HuntParams; items?: Candidate[]; watchId?: string };
   if (!Array.isArray(body?.items) || body.items.length === 0) return res.status(400).json({ error: 'items[] required' });
   const hunt: Hunt = {
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString(),
     title: body.title ?? 'Vinted hunt',
+    watchId: body.watchId,
     params: body.params ?? {},
     items: body.items.map((c) => ({ ...c, id: c.id || crypto.randomUUID(), status: c.status ?? 'new' })),
   };
   writeJson(path.join('hunts', `${hunt.id}.json`), hunt);
+  if (hunt.watchId) {
+    const ws = readJson<{ watches: Watch[] }>('watches.json', { watches: [] });
+    const w = ws.watches.find((x) => x.id === hunt.watchId);
+    if (w) {
+      w.lastRunAt = hunt.createdAt;
+      writeJson('watches.json', ws);
+    }
+  }
   res.status(201).json(hunt);
+});
+
+// Watches (saved searches)
+app.get('/api/watches', (_req, res) => res.json(readJson<{ watches: Watch[] }>('watches.json', { watches: [] }).watches));
+app.post('/api/watches', (req, res) => {
+  const store = readJson<{ watches: Watch[] }>('watches.json', { watches: [] });
+  const watch: Watch = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), name: '', searchText: '', ...req.body };
+  store.watches.push(watch);
+  writeJson('watches.json', store);
+  res.status(201).json(watch);
+});
+app.put('/api/watches/:id', (req, res) => {
+  const store = readJson<{ watches: Watch[] }>('watches.json', { watches: [] });
+  const idx = store.watches.findIndex((w) => w.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'not found' });
+  const { id: _id, createdAt: _c, ...patch } = req.body ?? {};
+  store.watches[idx] = { ...store.watches[idx], ...patch };
+  writeJson('watches.json', store);
+  res.json(store.watches[idx]);
+});
+app.delete('/api/watches/:id', (req, res) => {
+  const store = readJson<{ watches: Watch[] }>('watches.json', { watches: [] });
+  store.watches = store.watches.filter((w) => w.id !== req.params.id);
+  writeJson('watches.json', store);
+  res.json({ ok: true });
+});
+
+// Brand size-chart library
+app.get('/api/brand-sizes', (_req, res) => res.json(readJson<{ entries: BrandSizeEntry[] }>('brandSizes.json', { entries: [] }).entries));
+app.post('/api/brand-sizes', (req, res) => {
+  const store = readJson<{ entries: BrandSizeEntry[] }>('brandSizes.json', { entries: [] });
+  const entry: BrandSizeEntry = { id: crypto.randomUUID(), updatedAt: new Date().toISOString(), brand: '', sizeLabel: '', garment: {}, source: '', ...req.body };
+  store.entries.push(entry);
+  writeJson('brandSizes.json', store);
+  res.status(201).json(entry);
+});
+app.delete('/api/brand-sizes/:id', (req, res) => {
+  const store = readJson<{ entries: BrandSizeEntry[] }>('brandSizes.json', { entries: [] });
+  store.entries = store.entries.filter((e) => e.id !== req.params.id);
+  writeJson('brandSizes.json', store);
+  res.json({ ok: true });
 });
 app.patch('/api/hunts/:huntId/items/:itemId', (req, res) => {
   const hunt = readJson<Hunt>(path.join('hunts', `${req.params.huntId}.json`), {} as Hunt);

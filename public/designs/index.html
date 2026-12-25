@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canut — UI/UX concepts</title>
+<style>
+  :root { --bg:#f5f3ee; --card:#fffdf9; --ink:#211f1b; --muted:#6d675c; --line:#e0dbd0; --accent:#4a5a3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; font-size:14px; line-height:1.45; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 22px; letter-spacing:.06em; text-transform: uppercase; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 26px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  a.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; text-decoration:none; color:var(--ink); transition: transform .15s, box-shadow .15s; }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .swatch { height: 120px; display:flex; align-items:flex-end; padding: 10px 12px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .body { padding: 14px 16px 18px; }
+  .body strong { display:block; font-size:15px; margin-bottom:4px; }
+  .body p { margin:0; color:var(--muted); font-size:12.5px; }
+  .tagline { display:inline-block; margin-top:10px; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Canut — 5 UI/UX directions</h1>
+  <p class="sub">Same data (Hunt 01, 20 finds, 18 wardrobe pieces, 12 outfits), five visual languages. Open each, then tell me the number you want — the chosen direction becomes the real app.</p>
+  <div class="grid">
+    <a class="card" href="01-editorial.html">
+      <div class="swatch" style="background:#efe9dc; color:#3a342a; display:flex; gap:8px; align-items:center;">
+        <span style="background:#4a5a3a;width:18px;height:18px;border-radius:50%;"></span><span style="background:#c8b79a;width:18px;height:18px;border-radius:50%;"></span><span style="background:#211f1b;width:18px;height:18px;border-radius:50%;"></span>
+      </div>
+      <div class="body"><strong>01 — Galerie</strong><p>Editorial magazine: big photography, serif titles, cream paper, left rail navigation, score seal. Slow-browse, look-book feel.</p><span class="tagline">Editorial · serif · warm</span></div>
+    </a>
+    <a class="card" href="02-nocturne.html">
+      <div class="swatch" style="background:#111310; display:flex; gap:8px; align-items:center;">
+        <span style="background:#c6f24e;width:18px;height:18px;border-radius:50%;"></span><span style="background:#f2f0e8;width:18px;height:18px;border-radius:50%;"></span><span style="background:#3a3d37;width:18px;height:18px;border-radius:50%;"></span>
+      </div>
+      <div class="body"><strong>02 — Nocturne</strong><p>Streetwear dark: black canvas, acid-lime accent, condensed caps, masonry hunt grid. High-contrast, fast-scanning.</p><span class="tagline">Dark · bold · streetwear</span></div>
+    </a>
+    <a class="card" href="03-atelier.html">
+      <div class="swatch" style="background:#ffffff; display:flex; gap:8px; align-items:center;">
+        <span style="background:#111;width:18px;height:18px;border-radius:50%;"></span><span style="background:#e8e8e8;width:18px;height:18px;border-radius:50%;"></span><span style="background:#9a9a9a;width:18px;height:18px;border-radius:50%;"></span>
+      </div>
+      <div class="body"><strong>03 — Atelier</strong><p>Minimal light atelier: airy whitespace, thin rules, compact list + detail pane, understated type. Quiet utility.</p><span class="tagline">Minimal · airy · calm</span></div>
+    </a>
+    <a class="card" href="04-fiche.html">
+      <div class="swatch" style="background:#f1ede4; display:flex; gap:8px; align-items:center;">
+        <span style="background:#b23a2f;width:18px;height:18px;border-radius:50%;"></span><span style="background:#4a5a3a;width:18px;height:18px;border-radius:50%;"></span><span style="background:#1e1b16;width:18px;height:18px;border-radius:50%;"></span>
+      </div>
+      <div class="body"><strong>04 — Fiche</strong><p>Swiss data sheet: numbered sections, monospace labels, spec-grid cards, red/olive accents. Measurements and reasons front and centre.</p><span class="tagline">Swiss · data-dense · mono</span></div>
+    </a>
+    <a class="card" href="05-bento.html">
+      <div class="swatch" style="background:#e8e6dc; display:flex; gap:8px; align-items:center;">
+        <span style="background:#7c8a6a;width:18px;height:18px;border-radius:50%;"></span><span style="background:#c98a6b;width:18px;height:18px;border-radius:50%;"></span><span style="background:#f7f4ec;border:1px solid #ccc;width:18px;height:18px;border-radius:50%;"></span>
+      </div>
+      <div class="body"><strong>05 — Bento</strong><p>Soft bento tiles: rounded cards, sage & terracotta, mixed-size dashboard (hunt top pick, outfit strip, stats, shortlist).</p><span class="tagline">Soft · bento · dashboard</span></div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

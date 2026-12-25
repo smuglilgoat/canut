@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { categoryGroup, scoreCandidate } from './scoring';
-import type { Candidate, Profile, WardrobeItem } from './types';
+import { applyBrandChart, buildFeedback, categoryGroup, scoreCandidate } from './scoring';
+import type { BrandSizeEntry, Candidate, Hunt, Profile, WardrobeItem } from './types';
 
 const profile: Profile = {
   measurements: { chest: 98, waist: 80, hips: 96, shoulders: 46, sleeve: 62, jacketLength: 70, inseam: 78, rise: 30, shoeSize: 43, footLength: 27 },
@@ -102,5 +102,50 @@ describe('scoreCandidate', () => {
     const idle = { ...profile, styles: profile.styles.map((st) => ({ ...st, weight: 0 })) };
     const s = scoreCandidate({ ...base, styleTags: [] }, idle, []);
     expect(s.style.points).toBe(18); // 50 * 0.35 = 17.5 -> 18
+  });
+
+  it('learns from prefer/dismiss feedback', () => {
+    const mk = (status: Candidate['status'], brand: string, colour: string): Candidate => ({ ...base, id: `f-${status}-${brand}`, brand, colour, status, styleTags: ['heritage-workwear'] });
+    const hunts: Hunt[] = [
+      { id: 'h1', createdAt: '', title: '', params: {}, items: [mk('preferred', 'Carhartt WIP', 'olive'), mk('dismissed', 'Nike', 'black')] },
+    ];
+    const fb = buildFeedback(hunts);
+    expect(fb.brands['carhartt wip']).toBe(1);
+    expect(fb.brands.nike).toBe(-1);
+    const liked = scoreCandidate({ ...base, brand: 'Carhartt WIP', colour: 'olive' }, profile, [], { feedback: fb });
+    const plain = scoreCandidate({ ...base, brand: 'Carhartt WIP', colour: 'olive' }, profile, []);
+    expect(liked.total).toBeGreaterThan(plain.total);
+    expect(liked.feedback.notes.join(' ')).toContain('Brand you preferred');
+    const disliked = scoreCandidate({ ...base, brand: 'Nike', colour: 'black' }, profile, [], { feedback: fb });
+    expect(disliked.feedback.notes.join(' ')).toContain('Brand you dismissed');
+    expect(disliked.feedback.points).toBeLessThan(0);
+  });
+
+  it('flags duplicates of owned pieces and previously seen finds', () => {
+    const owned: WardrobeItem[] = [
+      { id: 'w1', kind: 'item', name: 'Olive field jacket', category: 'jacket', colour: 'olive', brand: 'Barbour', size: 'S', styleTags: ['heritage-workwear'], notes: '', photos: [], createdAt: '' },
+    ];
+    const ownDup: Candidate = { ...base, id: 'd1', brand: 'Barbour', colour: 'olive', title: 'Barbour olive field jacket' };
+    const s1 = scoreCandidate(ownDup, profile, owned);
+    expect(s1.duplicates.join(' ')).toContain('Similar to owned');
+    const prior: Candidate[] = [{ ...base, id: 'p1', url: 'https://www.vinted.fr/items/999', title: 'Chore coat duck canvas', brand: 'Other', colour: 'blue' }];
+    const s2 = scoreCandidate({ ...base, id: 'd2', url: 'https://www.vinted.fr/items/999', brand: 'X', colour: 'red' }, profile, [], { prior });
+    expect(s2.duplicates.join(' ')).toContain('Seen in another hunt');
+    const clean = scoreCandidate({ ...base, id: 'd3', url: 'https://www.vinted.fr/items/12345', brand: 'Zara', colour: 'red', title: 'Linen overshirt' }, profile, [], { prior });
+    expect(clean.duplicates).toEqual([]);
+  });
+
+  it('applies stored brand size charts only when measurements are missing', () => {
+    const entries: BrandSizeEntry[] = [
+      { id: 'bs1', brand: 'Brooks Brothers', model: '346 oxford', sizeLabel: 'S', category: 'shirt', garment: { pitToPit: 49.5 }, source: 'chart', updatedAt: '' },
+    ];
+    const noMeasure: Candidate = { ...base, id: 'x1', brand: 'Brooks Brothers', sizeLabel: 'S', category: 'shirt', garment: undefined };
+    const applied = applyBrandChart(noMeasure, entries);
+    expect(applied.garment).toEqual({ pitToPit: 49.5 });
+    expect(applied.garmentSource).toContain('brand chart library');
+    const withSeller: Candidate = { ...noMeasure, garment: { pitToPit: 52 }, garmentSource: 'seller' };
+    expect(applyBrandChart(withSeller, entries)).toBe(withSeller);
+    const wrongSize: Candidate = { ...noMeasure, sizeLabel: 'M' };
+    expect(applyBrandChart(wrongSize, entries).garment).toBeUndefined();
   });
 });

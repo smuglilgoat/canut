@@ -1,0 +1,411 @@
+{
+  "measurements": {},
+  "brands": [
+    {
+      "name": "Carhartt WIP",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Dickies",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Levi's",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Wrangler",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Uniqlo U",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "COS",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Arket",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Muji",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Our Legacy",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "A.P.C.",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Norse Projects",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Universal Works",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Engineered Garments",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Beams",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Barbour",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Ralph Lauren",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Schott",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Patagonia",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "The North Face",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Arc'teryx",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Salomon",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Nike",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Adidas",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "New Balance",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Stüssy",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Dr. Martens",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Red Wing",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Lemaire",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Margaret Howell",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Stone Island",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Converse",
+      "search": true,
+      "tendency": "runs large",
+      "note": "own: Pro Blaze 41 a bit big; Chuck Taylor Hi 40"
+    },
+    {
+      "name": "Reebok",
+      "search": true,
+      "tendency": "true",
+      "note": "own Club C Revenge 40 fits (retired pair, sizing ref)"
+    },
+    {
+      "name": "Puma",
+      "search": true,
+      "tendency": "true",
+      "note": "own Caven III 41 fits"
+    },
+    {
+      "name": "Rudy's Paris",
+      "search": true,
+      "tendency": "true",
+      "note": "own Boris Chelsea 40/41"
+    },
+    {
+      "name": "Vans",
+      "search": true,
+      "tendency": "true",
+      "note": "Rowley Classic true to size"
+    },
+    {
+      "name": "Massimo Dutti",
+      "search": true,
+      "tendency": "true",
+      "note": ""
+    },
+    {
+      "name": "Lacoste",
+      "search": true,
+      "tendency": "true",
+      "note": "size 3 = S, body chest 88–93 cm"
+    },
+    {
+      "name": "Brooks Brothers",
+      "search": true,
+      "tendency": "true",
+      "note": "S = garment chest 99 cm on 346 oxford"
+    },
+    {
+      "name": "WoolOvers",
+      "search": true,
+      "tendency": "true",
+      "note": "S flat width 45 cm on Aran jumper"
+    },
+    {
+      "name": "Fred Perry",
+      "search": true,
+      "tendency": "true",
+      "note": "M body chest 97–102 cm"
+    }
+  ],
+  "styles": [
+    {
+      "id": "heritage-workwear",
+      "name": "Heritage workwear",
+      "weight": 2,
+      "keywords": [
+        "chore coat",
+        "duck canvas",
+        "carpenter",
+        "workwear",
+        "dungaree"
+      ]
+    },
+    {
+      "id": "90s-minimal",
+      "name": "90s minimal",
+      "weight": 2,
+      "keywords": [
+        "minimal",
+        "plain",
+        "clean",
+        "monochrome",
+        "basic"
+      ]
+    },
+    {
+      "id": "gorpcore",
+      "name": "Gorpcore / outdoor",
+      "weight": 2,
+      "keywords": [
+        "gore-tex",
+        "shell",
+        "fleece",
+        "hiking",
+        "trail",
+        "outdoor",
+        "nylon"
+      ]
+    },
+    {
+      "id": "dark-academia",
+      "name": "Dark academia",
+      "weight": 2,
+      "keywords": [
+        "tweed",
+        "wool",
+        "trench",
+        "oxford",
+        "plaid",
+        "knit"
+      ]
+    },
+    {
+      "id": "skate",
+      "name": "Skate",
+      "weight": 2,
+      "keywords": [
+        "skate",
+        "graphic",
+        "baggy",
+        "hoodie",
+        "court"
+      ]
+    },
+    {
+      "id": "ivy-preppy",
+      "name": "Ivy / preppy",
+      "weight": 2,
+      "keywords": [
+        "rugby",
+        "polo",
+        "cable knit",
+        "chino",
+        "loafer",
+        "tweed blazer"
+      ]
+    },
+    {
+      "id": "techwear",
+      "name": "Techwear",
+      "weight": 2,
+      "keywords": [
+        "techwear",
+        "cargo",
+        "waterproof",
+        "utilitarian"
+      ]
+    },
+    {
+      "id": "artisanal-oversized",
+      "name": "Artisanal / oversized",
+      "weight": 2,
+      "keywords": [
+        "oversized",
+        "relaxed",
+        "drop shoulder",
+        "boxy",
+        "drape",
+        "linen",
+        "wide"
+      ]
+    },
+    {
+      "id": "military-safari",
+      "name": "Military / safari",
+      "weight": 2,
+      "keywords": [
+        "military",
+        "field jacket",
+        "cargo",
+        "parka",
+        "utility"
+      ]
+    },
+    {
+      "id": "americana-vintage",
+      "name": "Americana / vintage",
+      "weight": 2,
+      "keywords": [
+        "flannel",
+        "denim",
+        "leather jacket",
+        "work boot",
+        "vintage",
+        "waxed"
+      ]
+    },
+    {
+      "id": "smart-casual",
+      "name": "Smart casual",
+      "weight": 2,
+      "keywords": [
+        "blazer",
+        "tailored trouser",
+        "merino",
+        "derby",
+        "chukka",
+        "knitwear"
+      ]
+    },
+    {
+      "id": "streetwear",
+      "name": "Streetwear",
+      "weight": 2,
+      "keywords": [
+        "hoodie",
+        "sneaker",
+        "varsity",
+        "graphic tee"
+      ]
+    }
+  ],
+  "colours": {
+    "liked": [
+      "black",
+      "charcoal",
+      "grey",
+      "navy",
+      "olive",
+      "beige",
+      "cream",
+      "brown"
+    ],
+    "avoided": []
+  },
+  "antiPatterns": []
+}

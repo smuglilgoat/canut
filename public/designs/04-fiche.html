@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 — Fiche</title>
+<style>
+  :root { --paper:#f1ede4; --ink:#1e1b16; --muted:#6b6455; --rule:#c9c1b0; --red:#b23a2f; --olive:#4a5a3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family: 'Courier New', ui-monospace, monospace; font-size:13px; }
+  header { display:grid; grid-template-columns: 220px 1fr auto; border-bottom:1px solid var(--ink); }
+  header > div { padding:12px 16px; border-right:1px solid var(--rule); }
+  header .name { font-weight:700; letter-spacing:.12em; }
+  header .path { color:var(--muted); }
+  header .right { border-right:0; color:var(--red); }
+  .grid { display:grid; grid-template-columns: 220px 1fr; }
+  aside { border-right:1px solid var(--rule); padding:16px 0 60px; align-self:start; position:sticky; top:0; }
+  aside h4 { font-size:10px; letter-spacing:.16em; margin:18px 16px 8px; color:var(--muted); border-bottom:1px solid var(--rule); padding-bottom:4px; }
+  aside a { display:block; padding:5px 16px; color:var(--ink); text-decoration:none; }
+  aside a.on { background:var(--ink); color:var(--paper); }
+  main { padding:18px 22px 80px; }
+  .title { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:18px; }
+  .title h2 { margin:0; font-size:22px; letter-spacing:.02em; }
+  .title span { color:var(--red); }
+  .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:16px; }
+  article { border:1px solid var(--ink); background:var(--paper); display:grid; grid-template-columns: 96px 1fr; }
+  article img { width:96px; height:100%; min-height:130px; object-fit:cover; border-right:1px solid var(--ink); filter:grayscale(.15) contrast(1.02); }
+  .c { padding:8px 10px; }
+  .no { color:var(--red); font-weight:700; }
+  .nm { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight:700; font-size:13.5px; margin:2px 0 4px; line-height:1.2; }
+  .kv { display:grid; grid-template-columns: 62px 1fr; gap:2px 6px; font-size:11.5px; color:var(--muted); }
+  .kv b { color:var(--ink); font-weight:700; }
+  .ok { color:var(--olive); font-weight:700; }
+  .warn { color:var(--red); font-weight:700; }
+  hr { border:0; border-top:1px dashed var(--rule); margin:6px 0; }
+  .foot { display:flex; justify-content:space-between; margin-top:6px; font-size:11.5px; }
+  .foot button { font:inherit; font-size:10.5px; border:1px solid var(--ink); background:transparent; padding:2px 7px; cursor:pointer; }
+  .foot button.on { background:var(--ink); color:var(--paper); }
+  .outfit { margin-top:24px; border-top:2px solid var(--ink); padding-top:10px; }
+  .outfit h3 { font-size:14px; margin:0 0 10px; }
+  .ostrip { display:grid; grid-template-columns: repeat(4, 120px); gap:10px; }
+  .ostrip img { width:120px; height:150px; object-fit:cover; border:1px solid var(--ink); display:block; }
+  .ostrip p { margin:3px 0 0; font-size:10.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="name">CANUT / FICHE 01</div>
+  <div class="path">hunts / 01 / menswear ≤ 40 €</div>
+  <div class="right">20 ITEMS · SORT SCORE</div>
+</header>
+<div class="grid">
+  <aside>
+    <h4>SECTIONS</h4>
+    <a class="on" href="#">01 HUNT</a><a href="#">02 WARDROBE</a><a href="#">03 OUTFITS</a><a href="#">04 PROFILE</a>
+    <h4>FILTER</h4>
+    <a href="#">[x] NOT DISMISSED</a><a href="#">[ ] PREFERRED</a><a href="#">[ ] HIDE SEEN</a>
+    <h4>CATEGORY</h4>
+    <a href="#">ALL (20)</a><a href="#">OUTERWEAR (5)</a><a href="#">KNIT (3)</a><a href="#">SHIRTS (4)</a><a href="#">SHOES (5)</a>
+    <h4>LEGEND</h4>
+    <div style="padding:0 16px; font-size:11px; color:var(--muted); line-height:1.7">OK = fit good<br><span class="warn">CHK</span> = fit to check<br>DATA = brand chart / photo<br>SRC = seller</div>
+  </aside>
+  <main>
+    <div class="title"><h2>HUNT 01 — MENSWEAR / VINTED.FR</h2><span>≤ 40 € · GOOD+ CONDITION</span></div>
+    <div class="cards">
+      <article>
+        <img src="/uploads/hunt-11261742544.webp" alt="">
+        <div class="c">
+          <span class="no">#001</span> <span class="ok">SCORE 100</span>
+          <div class="nm">L.L.Bean Commando merino sweater</div>
+          <div class="kv"><span>SIZE</span><b>S</b><span>PRICE</span><b>39 €</b><span>COLOUR</span><b>navy</b><span>FIT</span><b class="ok">GOOD</b><span>SOURCE</span><b>seller</b></div>
+          <hr>
+          <div class="kv"><span>WHY</span><b>chest ease 11 · shoulder 44 · sleeve 62 · pairs cargo/corduroy</b></div>
+          <div class="foot"><button class="on">PREFER</button><button>DISMISS</button><button>OPEN ↗</button></div>
+        </div>
+      </article>
+      <article>
+        <img src="/uploads/hunt-11287037611.webp" alt="">
+        <div class="c">
+          <span class="no">#002</span> <span class="ok">SCORE 88</span>
+          <div class="nm">Brooks Brothers 346 oxford</div>
+          <div class="kv"><span>SIZE</span><b>S</b><span>PRICE</span><b>17 €</b><span>COLOUR</span><b>light blue</b><span>FIT</span><b class="ok">GOOD</b><span>SOURCE</span><b>brand chart</b></div>
+          <hr>
+          <div class="kv"><span>WHY</span><b>chart garment chest 99 cm · ivy + smart casual</b></div>
+          <div class="foot"><button>PREFER</button><button>DISMISS</button><button>OPEN ↗</button></div>
+        </div>
+      </article>
+      <article>
+        <img src="/uploads/hunt-11137500653.webp" alt="">
+        <div class="c">
+          <span class="no">#003</span> <span class="warn">SCORE 68</span>
+          <div class="nm">Carhartt WIP Michigan Chore Coat</div>
+          <div class="kv"><span>SIZE</span><b>M</b><span>PRICE</span><b>33.50 €</b><span>COLOUR</span><b>black</b><span>FIT</span><b class="warn">CHECK</b><span>SOURCE</span><b>brand chart</b></div>
+          <hr>
+          <div class="kv"><span>WHY</span><b>pit 55.6 · sleeve 66 (+6) · length 66 (+6) · brand chart M</b></div>
+          <div class="foot"><button>PREFER</button><button>DISMISS</button><button>OPEN ↗</button></div>
+        </div>
+      </article>
+      <article>
+        <img src="/uploads/hunt-11276604972.webp" alt="">
+        <div class="c">
+          <span class="no">#004</span> <span class="ok">SCORE 93</span>
+          <div class="nm">New Balance 1000</div>
+          <div class="kv"><span>SIZE</span><b>41.5</b><span>PRICE</span><b>15 €</b><span>COLOUR</span><b>black</b><span>FIT</span><b class="ok">GOOD</b><span>SOURCE</span><b>label</b></div>
+          <hr>
+          <div class="kv"><span>WHY</span><b>label 41.5 ≈ EU 41 · NB true to size · liked colour</b></div>
+          <div class="foot"><button>PREFER</button><button>DISMISS</button><button>OPEN ↗</button></div>
+        </div>
+      </article>
+    </div>
+    <div class="outfit">
+      <h3>ASSEMBLY 01 — 100% OWNED · SCORE 108</h3>
+      <div class="ostrip">
+        <div><img src="/uploads/wardrobe-blouson-beige.jpg" alt=""><p>OUTER · OWNED</p></div>
+        <div><img src="/uploads/wardrobe-airism-white.jpg" alt=""><p>TOP · OWNED</p></div>
+        <div><img src="/uploads/wardrobe-cargo-olive.jpg" alt=""><p>BOTTOM · OWNED</p></div>
+        <div><img src="/uploads/wardrobe-converse-chuck-hi.jpg" alt=""><p>SHOES · OWNED</p></div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -69,6 +69,7 @@ export type Candidate = {
   currency?: string;
   condition?: string;
   sellerRating?: number;
+  shipping?: number;
   image?: string; // URL or /uploads/...
   category?: string;
   colour?: string;
@@ -92,6 +93,29 @@ export type Hunt = {
   id: string;
   createdAt: string;
   title: string;
+  watchId?: string;
   params: HuntParams;
   items: Candidate[];
+};
+
+export type Watch = {
+  id: string;
+  name: string;
+  searchText: string;
+  maxPrice?: number;
+  sizes?: string[];
+  conditionMin?: string;
+  createdAt: string;
+  lastRunAt?: string;
+};
+
+export type BrandSizeEntry = {
+  id: string;
+  brand: string;
+  model?: string;
+  sizeLabel: string;
+  category?: string; // listing category, e.g. jacket, shirt, sweater
+  garment: GarmentMeasurements;
+  source: string;
+  updatedAt: string;
 };

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 — Galerie</title>
+<style>
+  :root { --paper:#efe9dc; --ink:#2a251d; --muted:#7a715f; --accent:#4a5a3a; --rule:#d6ccb8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, 'Times New Roman', serif; }
+  header { display:flex; align-items:center; gap:28px; padding:18px 40px; border-bottom:1px solid var(--rule); }
+  header h1 { font-size:20px; letter-spacing:.14em; text-transform:uppercase; margin:0; font-weight:400; }
+  nav a { color:var(--muted); text-decoration:none; margin-right:22px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-family: ui-sans-serif, sans-serif; }
+  nav a.on { color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .layout { display:grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 62px); }
+  aside { padding:34px 28px; border-right:1px solid var(--rule); font-family: ui-sans-serif, sans-serif; font-size:12px; }
+  aside h4 { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin: 0 0 10px; }
+  aside .chip { display:inline-block; border:1px solid var(--rule); border-radius:999px; padding:4px 11px; margin:0 6px 7px 0; color:var(--ink); }
+  aside .chip.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  main { padding: 34px 40px 70px; }
+  .kicker { font-family: ui-sans-serif, sans-serif; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  h2 { font-weight:400; font-size:40px; line-height:1.05; margin:8px 0 6px; letter-spacing:-.01em; }
+  .lede { color:var(--muted); font-style:italic; margin:0 0 30px; font-size:15px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:34px 26px; }
+  article { position:relative; }
+  .photo { position:relative; aspect-ratio:4/5; overflow:hidden; background:#ddd4c2; }
+  .photo img { width:100%; height:100%; object-fit:cover; filter:saturate(.85) contrast(.97); }
+  .seal { position:absolute; top:12px; right:12px; width:46px; height:46px; border-radius:50%; background:var(--paper); border:1px solid var(--ink); display:flex; align-items:center; justify-content:center; font-family: ui-sans-serif, sans-serif; font-size:13px; font-weight:600; }
+  .seal.hi { background:var(--accent); color:var(--paper); border-color:var(--accent); }
+  h3 { font-weight:400; font-size:19px; margin:12px 0 4px; line-height:1.2; }
+  .meta { font-family: ui-sans-serif, sans-serif; font-size:11px; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; margin:0 0 8px; }
+  .why { font-size:13px; color:#514a3c; margin:0; padding-left:16px; }
+  .why li { margin-bottom:3px; }
+  .price { font-family: ui-sans-serif, sans-serif; font-size:13px; font-weight:600; }
+  .btn { font-family: ui-sans-serif, sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--ink); background:transparent; padding:6px 12px; cursor:pointer; }
+  .outfit { grid-column: 1 / -1; border-top:1px solid var(--rule); padding-top:26px; display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:14px; align-items:end; }
+  .outfit .photo { aspect-ratio:1/1; }
+  .outfit h4 { font-weight:400; margin:0 0 14px; font-size:24px; grid-column:1/-1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Canut</h1>
+  <nav><a class="on" href="#">Hunt</a><a href="#">Wardrobe</a><a href="#">Outfits</a><a href="#">Profile</a></nav>
+  <span class="kicker" style="margin-left:auto">Vinted.fr · ≤ 40 € · 25 Dec 2026</span>
+</header>
+<div class="layout">
+  <aside>
+    <h4>Show</h4>
+    <span class="chip on">Not dismissed</span><span class="chip">Preferred</span><span class="chip">New</span>
+    <h4 style="margin-top:26px">Category</h4>
+    <span class="chip on">All 20</span><span class="chip">Outerwear</span><span class="chip">Knitwear</span><span class="chip">Shirts</span><span class="chip">Shoes</span>
+    <h4 style="margin-top:26px">Fit</h4>
+    <span class="chip">Good</span><span class="chip">Check</span><span class="chip">Off</span>
+    <p style="color:var(--muted); margin-top:26px; line-height:1.5">Scores recompute live from your profile, wardrobe and feedback.</p>
+  </aside>
+  <main>
+    <div class="kicker">Hunt 01 — menswear</div>
+    <h2>The winter edit.</h2>
+    <p class="lede">20 pieces, 40 € ceiling, chosen to sit beside what you already wear.</p>
+    <div class="cards">
+      <article>
+        <div class="photo"><img src="/uploads/hunt-11261742544.webp" alt=""><span class="seal hi">100</span></div>
+        <h3>L.L.Bean Commando merino sweater</h3>
+        <p class="meta">L.L.Bean · S · navy · 39 €</p>
+        <ul class="why"><li>Chest fits with 11 cm ease</li><li>Pairs with your corduroy &amp; cargo trousers</li></ul>
+      </article>
+      <article>
+        <div class="photo"><img src="/uploads/hunt-11287037611.webp" alt=""><span class="seal hi">88</span></div>
+        <h3>Brooks Brothers 346 oxford</h3>
+        <p class="meta">Brooks Brothers · S · light blue · 17 €</p>
+        <ul class="why"><li>Brand chart: garment chest 99 cm</li><li>Ivy classic under the beige blouson</li></ul>
+      </article>
+      <article>
+        <div class="photo"><img src="/uploads/hunt-11137500653.webp" alt=""><span class="seal">68</span></div>
+        <h3>Carhartt WIP Michigan Chore Coat</h3>
+        <p class="meta">Carhartt WIP · M · black · 33.50 €</p>
+        <ul class="why"><li>Brand size chart backfilled</li><li>Workwear core, layers over knits</li></ul>
+      </article>
+      <article>
+        <div class="photo"><img src="/uploads/hunt-11276604972.webp" alt=""><span class="seal hi">93</span></div>
+        <h3>New Balance 1000</h3>
+        <p class="meta">New Balance · 41.5 · black · 15 €</p>
+        <ul class="why"><li>Size 41.5 matches EU 41</li><li>Loved colour · pairs with KAWS sweat</li></ul>
+      </article>
+      <div class="outfit">
+        <h4>A full fit, assembled — <span style="font-style:italic;color:var(--muted)">100% your wardrobe</span></h4>
+        <div><div class="photo"><img src="/uploads/wardrobe-blouson-beige.jpg" alt=""></div><p class="meta">Outerwear · owned</p></div>
+        <div><div class="photo"><img src="/uploads/wardrobe-airism-white.jpg" alt=""></div><p class="meta">Top · owned</p></div>
+        <div><div class="photo"><img src="/uploads/wardrobe-cargo-olive.jpg" alt=""></div><p class="meta">Bottom · owned</p></div>
+        <div><div class="photo"><img src="/uploads/wardrobe-converse-chuck-hi.jpg" alt=""></div><p class="meta">Shoes · owned</p></div>
+        <button class="btn" style="grid-column:1/-1; justify-self:start; margin-top:6px">Save this fit</button>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

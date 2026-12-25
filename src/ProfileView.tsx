@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from './api';
 import MeasureGuide from './MeasureGuide';
-import type { BrandPref, MeasurementKey, Profile, StylePref } from './types';
+import type { BrandPref, BrandSizeEntry, MeasurementKey, Profile, StylePref } from './types';
 
 const FIELDS: Array<[MeasurementKey, string]> = [
   ['height', 'Height (cm)'],
@@ -20,7 +20,17 @@ const FIELDS: Array<[MeasurementKey, string]> = [
 
 const splitList = (s: string) => s.split(/[,\n]/).map((x) => x.trim()).filter(Boolean);
 
-export default function ProfileView({ profile, onChange }: { profile: Profile; onChange: (p: Profile) => void }) {
+export default function ProfileView({
+  profile,
+  onChange,
+  brandSizes,
+  onDeleteBrandSize,
+}: {
+  profile: Profile;
+  onChange: (p: Profile) => void;
+  brandSizes: BrandSizeEntry[];
+  onDeleteBrandSize: (id: string) => Promise<void>;
+}) {
   const [saved, setSaved] = useState(false);
   const [guide, setGuide] = useState<MeasurementKey | null>(null);
 
@@ -167,6 +177,30 @@ export default function ProfileView({ profile, onChange }: { profile: Profile; o
               onChange={(e) => patch({ antiPatterns: splitList(e.target.value) })}
             />
           </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Brand size library ({brandSizes.length})</h2>
+        <p className="hint">Garment measurements stored per brand + model + size. Applied automatically to hunt finds that have no seller measurements.</p>
+        <div className="rows">
+          {brandSizes.length === 0 && <p className="hint">Empty — brand lookups add entries here.</p>}
+          {brandSizes.map((e) => (
+            <div className="row" key={e.id}>
+              <span className="w-name static">
+                <strong>{e.brand}</strong> {e.model} · {e.sizeLabel}
+              </span>
+              <span className="w-note hint" style={{ margin: 0 }}>
+                {Object.entries(e.garment)
+                  .map(([k, v]) => `${k} ${v}`)
+                  .join(', ')}{' '}
+                — {e.source}
+              </span>
+              <button className="ghost" onClick={() => onDeleteBrandSize(e.id)}>
+                ×
+              </button>
+            </div>
+          ))}
         </div>
       </section>
 

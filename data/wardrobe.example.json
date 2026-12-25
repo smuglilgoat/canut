@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "kind": "item",
+      "name": "Wide corduroy trousers — black (example)",
+      "category": "trousers",
+      "colour": "black",
+      "brand": "Uniqlo",
+      "size": "S",
+      "styleTags": [
+        "artisanal-oversized",
+        "90s-minimal"
+      ],
+      "notes": "Uniqlo E487851 unisex, relaxed barrel leg, mid-rise. https://www.uniqlo.com/fr/fr/products/E487851-000/00?colorDisplayCode=09&sizeDisplayCode=003",
+      "photos": [],
+      "id": "32c12b30-e145-4cb5-ba4c-6cb3b4f77fea",
+      "createdAt": "2026-12-25T12:37:14.378Z"
+    },
+    {
+      "kind": "item",
+      "name": "Wide corduroy trousers — brown (example)",
+      "category": "trousers",
+      "colour": "brown",
+      "brand": "Uniqlo",
+      "size": "S",
+      "styleTags": [
+        "artisanal-oversized",
+        "90s-minimal"
+      ],
+      "notes": "Uniqlo E487851 unisex, colour MARRON, relaxed barrel leg, mid-rise.",
+      "photos": [],
+      "id": "a80a9ddb-d575-4c4a-8b41-be63635f92bb",
+      "createdAt": "2026-12-25T12:37:14.385Z"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import type { Candidate, GarmentMeasurements, Measurements, Profile, WardrobeItem } from './types';
+import type { BrandSizeEntry, Candidate, GarmentMeasurements, Hunt, Measurements, Profile, WardrobeItem } from './types';
 
 export type FitVerdict = 'good' | 'uncertain' | 'off';
 export type CategoryGroup = 'top' | 'outerwear' | 'bottom' | 'shoes' | 'other';
@@ -10,7 +10,98 @@ export type CandidateScore = {
   complements: Array<{ name: string; reason: string }>;
   upgrades: Array<{ name: string; reason: string }>;
   flags: string[];
+  feedback: { points: number; notes: string[] };
+  duplicates: string[];
 };
+
+export type Feedback = {
+  brands: Record<string, number>;
+  colours: Record<string, number>;
+  styles: Record<string, number>;
+};
+
+export type ScoreOptions = {
+  feedback?: Feedback;
+  prior?: Candidate[]; // items from other hunts (seen before)
+};
+
+const norm = (s: string) => s.trim().toLowerCase();
+const tokens = (s: string) =>
+  new Set(
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9à-ÿ ]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 2),
+  );
+const titleSim = (a: string, b: string) => {
+  const A = tokens(a);
+  const B = tokens(b);
+  if (!A.size || !B.size) return 0;
+  let hit = 0;
+  for (const t of A) if (B.has(t)) hit++;
+  return hit / Math.min(A.size, B.size);
+};
+
+/** Learn from the user's prefer/dismiss decisions across all hunts. */
+export function buildFeedback(hunts: Hunt[]): Feedback {
+  const fb: Feedback = { brands: {}, colours: {}, styles: {} };
+  for (const h of hunts) {
+    for (const c of h.items) {
+      const st = c.status ?? 'new';
+      if (st === 'new') continue;
+      const delta = st === 'preferred' ? 1 : -1;
+      if (c.brand) fb.brands[norm(c.brand)] = (fb.brands[norm(c.brand)] ?? 0) + delta;
+      if (c.colour) fb.colours[norm(c.colour)] = (fb.colours[norm(c.colour)] ?? 0) + delta;
+      for (const t of c.styleTags ?? []) fb.styles[norm(t)] = (fb.styles[norm(t)] ?? 0) + delta;
+    }
+  }
+  return fb;
+}
+
+function findDuplicates(candidate: Candidate, wardrobe: WardrobeItem[], prior: Candidate[]): string[] {
+  const dups: string[] = [];
+  const group = categoryGroup(candidate.category);
+  const colour = norm(candidate.colour ?? '');
+  const brand = norm(candidate.brand ?? '');
+  const tags = new Set((candidate.styleTags ?? []).map(norm));
+
+  if (group !== 'other' && colour) {
+    for (const item of wardrobe) {
+      if (item.kind !== 'item' || item.retired || norm(item.colour ?? '') !== colour) continue;
+      if (categoryGroup(item.category || item.name) !== group) continue;
+      const sameBrand = !!brand && norm(item.brand ?? '') === brand;
+      const sharedTag = item.styleTags.some((t) => tags.has(norm(t)));
+      if ((sameBrand || sharedTag) && (sameBrand || titleSim(candidate.title, item.name) >= 0.35)) {
+        dups.push(`Similar to owned: ${item.name}`);
+      }
+    }
+  }
+  for (const p of prior) {
+    if (p.url && candidate.url && p.url === candidate.url) dups.push(`Seen in another hunt: “${p.title}”`);
+    else if (
+      (brand && norm(p.brand ?? '') === brand && categoryGroup(p.category) === group && colour && norm(p.colour ?? '') === colour) ||
+      titleSim(candidate.title, p.title) >= 0.6
+    ) {
+      dups.push(`Seen in another hunt: “${p.title}”`);
+    }
+  }
+  return [...new Set(dups)].slice(0, 4);
+}
+
+/** Merge a stored brand size-chart entry into a candidate that has no measurements. */
+export function applyBrandChart(candidate: Candidate, entries: BrandSizeEntry[]): Candidate {
+  if (candidate.garment && Object.keys(candidate.garment).length > 0) return candidate;
+  const brand = norm(candidate.brand ?? '');
+  const size = norm(candidate.sizeLabel ?? '');
+  if (!brand || !size) return candidate;
+  const group = categoryGroup(candidate.category);
+  const hit = entries.find(
+    (e) => norm(e.brand) === brand && norm(e.sizeLabel) === size && (!e.category || categoryGroup(e.category) === group || group === 'other'),
+  );
+  if (!hit) return candidate;
+  return { ...candidate, garment: hit.garment, garmentSource: `brand chart library: ${hit.brand}${hit.model ? ` ${hit.model}` : ''} ${hit.sizeLabel}` };
+}
 
 export function categoryGroup(category = ''): CategoryGroup {
   const c = category.toLowerCase();
@@ -126,7 +217,7 @@ function evaluateStyle(candidate: Candidate, profile: Profile) {
   return { styleScore, matched, colour: colourState };
 }
 
-export function scoreCandidate(candidate: Candidate, profile: Profile, wardrobe: WardrobeItem[]): CandidateScore {
+export function scoreCandidate(candidate: Candidate, profile: Profile, wardrobe: WardrobeItem[], opts: ScoreOptions = {}): CandidateScore {
   const fit = evaluateFit(candidate, profile.measurements, profile);
   const style = evaluateStyle(candidate, profile);
 
@@ -157,7 +248,35 @@ export function scoreCandidate(candidate: Candidate, profile: Profile, wardrobe:
   const colourPoints = style.colour === 'liked' ? 5 : style.colour === 'avoided' ? -15 : 0;
   const wardrobePoints = (complements.length ? 10 : 0) + (upgrades.length ? 5 : 0);
   const flagPenalty = Math.min(40, flags.length * 20);
-  const total = Math.max(0, Math.min(100, Math.round(fitPoints + stylePoints + colourPoints + wardrobePoints - flagPenalty)));
+
+  let fbPoints = 0;
+  const fbNotes: string[] = [];
+  const fb = opts.feedback;
+  if (fb) {
+    const b = fb.brands[norm(candidate.brand ?? '')] ?? 0;
+    if (b) {
+      const p = Math.max(-6, Math.min(6, b * 4));
+      fbPoints += p;
+      fbNotes.push(p > 0 ? `Brand you preferred before (${candidate.brand})` : `Brand you dismissed before (${candidate.brand})`);
+    }
+    const c = fb.colours[norm(candidate.colour ?? '')] ?? 0;
+    if (c) {
+      const p = Math.max(-6, Math.min(6, c * 3));
+      fbPoints += p;
+      fbNotes.push(p > 0 ? 'Colour you preferred before' : 'Colour you dismissed before');
+    }
+    const s = (candidate.styleTags ?? []).reduce((a, t) => a + (fb.styles[norm(t)] ?? 0), 0);
+    if (s) {
+      const p = Math.max(-6, Math.min(6, s * 2));
+      fbPoints += p;
+      fbNotes.push(p > 0 ? 'Style tags you preferred before' : 'Style tags you dismissed before');
+    }
+  }
+
+  const duplicates = findDuplicates(candidate, wardrobe, opts.prior ?? []);
+  const dupPenalty = Math.min(30, duplicates.length * 15);
+
+  const total = Math.max(0, Math.min(100, Math.round(fitPoints + stylePoints + colourPoints + wardrobePoints - flagPenalty + fbPoints - dupPenalty)));
 
   return {
     total,
@@ -166,5 +285,7 @@ export function scoreCandidate(candidate: Candidate, profile: Profile, wardrobe:
     complements,
     upgrades,
     flags,
+    feedback: { points: fbPoints, notes: fbNotes },
+    duplicates,
   };
 }

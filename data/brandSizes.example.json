@@ -1,0 +1,10 @@
+{
+  "entries": [
+    { "id": "bs-carhartt-michigan-m", "brand": "Carhartt WIP", "model": "Michigan Chore Coat", "sizeLabel": "M", "category": "jacket", "garment": { "pitToPit": 55.6, "shoulder": 43.4, "sleeve": 66, "length": 66 }, "source": "Carhartt WIP Michigan Chore Coat size chart M (gravitypope)", "updatedAt": "2026-12-25T14:00:00.000Z" },
+    { "id": "bs-miltec-m65-m", "brand": "Mil-Tec", "model": "M65 field jacket", "sizeLabel": "M", "category": "jacket", "garment": { "pitToPit": 58, "sleeve": 60, "length": 74 }, "source": "Mil-Tec M65 size chart M: chest 116 cm, sleeve 60, back 74", "updatedAt": "2026-12-25T14:00:00.000Z" },
+    { "id": "bs-woolovers-aran-s", "brand": "WoolOvers", "model": "Pure Wool Aran jumper", "sizeLabel": "S", "category": "sweater", "garment": { "pitToPit": 45, "sleeve": 63.5, "length": 70 }, "source": "WoolOvers S table: width 17.7 in flat, height 27.6 in, sleeve 25 in", "updatedAt": "2026-12-25T14:00:00.000Z" },
+    { "id": "bs-fredperry-cardigan-m", "brand": "Fred Perry", "model": "Merino zip cardigan", "sizeLabel": "M", "category": "cardigan", "garment": { "pitToPit": 54, "shoulder": 43, "sleeve": 65, "length": 65 }, "source": "Fred Perry M body 97-102 cm + resale measure of M cardigan", "updatedAt": "2026-12-25T14:00:00.000Z" },
+    { "id": "bs-brooks-346-s", "brand": "Brooks Brothers", "model": "346 oxford", "sizeLabel": "S", "category": "shirt", "garment": { "pitToPit": 49.5 }, "source": "Brooks Brothers dress-shirt chart S: garment chest 39 in / 99 cm", "updatedAt": "2026-12-25T14:00:00.000Z" },
+    { "id": "bs-barbour-flannel-m", "brand": "Barbour", "model": "International flannel shirt", "sizeLabel": "M", "category": "shirt", "garment": { "pitToPit": 56, "length": 78 }, "source": "Barbour tailored-fit shirt chart M: half-chest 56 cm, back length 78 cm", "updatedAt": "2026-12-25T14:00:00.000Z" }
+  ]
+}
