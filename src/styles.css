@@ -165,6 +165,106 @@ button.ghost {
   gap: 12px;
 }
 
+.measure-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .measure-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.measure-guide {
+  position: sticky;
+  top: 76px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 10px 8px;
+}
+
+.measure-guide svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.measure-guide .caption {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 52px;
+  margin: 6px 2px 0;
+}
+
+.measure-guide .caption strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.guide-body {
+  fill: #ece7dc;
+  stroke: #b9b2a3;
+  stroke-width: 1.2;
+}
+
+.guide-fig {
+  stroke: #cfc8b8;
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gl line,
+.gl path,
+.gl ellipse {
+  stroke: #b3ab9b;
+  stroke-width: 1.6;
+  fill: none;
+  cursor: pointer;
+}
+
+.gl ellipse {
+  stroke-dasharray: 4 3;
+}
+
+.gl path.fillable {
+  fill: #ece7dc;
+}
+
+.gl circle {
+  fill: #b3ab9b;
+  cursor: pointer;
+}
+
+.gl text {
+  font-size: 9.5px;
+  fill: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.gl.on line,
+.gl.on path,
+.gl.on ellipse {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+
+.gl.on circle {
+  fill: var(--accent);
+}
+
+.gl.on text {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
 .span2 {
   grid-column: 1 / -1;
 }

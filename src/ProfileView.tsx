@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from './api';
+import MeasureGuide from './MeasureGuide';
 import type { BrandPref, MeasurementKey, Profile, StylePref } from './types';
 
 const FIELDS: Array<[MeasurementKey, string]> = [
@@ -21,6 +22,7 @@ const splitList = (s: string) => s.split(/[,\n]/).map((x) => x.trim()).filter(Bo
 
 export default function ProfileView({ profile, onChange }: { profile: Profile; onChange: (p: Profile) => void }) {
   const [saved, setSaved] = useState(false);
+  const [guide, setGuide] = useState<MeasurementKey | null>(null);
 
   const patch = (p: Partial<Profile>) => {
     setSaved(false);
@@ -43,25 +45,32 @@ export default function ProfileView({ profile, onChange }: { profile: Profile; o
     <div className="page">
       <section>
         <h2>Body measurements</h2>
-        <p className="hint">All in cm; shoe size in EU. Used with the garment measurements on listings to judge fit.</p>
-        <div className="grid-form">
-          {FIELDS.map(([key, label]) => (
-            <label key={key}>
-              {label}
-              <input
-                type="number"
-                min={0}
-                step={0.5}
-                value={profile.measurements[key] ?? ''}
-                onChange={(e) => {
-                  const m = { ...profile.measurements };
-                  if (e.target.value === '') delete m[key];
-                  else m[key] = Number(e.target.value);
-                  patch({ measurements: m });
-                }}
-              />
-            </label>
-          ))}
+        <div className="measure-layout">
+          <div>
+            <p className="hint">All in cm; shoe size in EU. Used with the garment measurements on listings to judge fit. Focus a field to see where it is measured.</p>
+            <div className="grid-form">
+              {FIELDS.map(([key, label]) => (
+                <label key={key}>
+                  {label}
+                  <input
+                    type="number"
+                    min={0}
+                    step={0.5}
+                    value={profile.measurements[key] ?? ''}
+                    onFocus={() => setGuide(key)}
+                    onMouseEnter={() => setGuide(key)}
+                    onChange={(e) => {
+                      const m = { ...profile.measurements };
+                      if (e.target.value === '') delete m[key];
+                      else m[key] = Number(e.target.value);
+                      patch({ measurements: m });
+                    }}
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+          <MeasureGuide active={guide} />
         </div>
       </section>
 
