@@ -179,6 +179,7 @@ function CandidateCard({
           {score.fit.reasons.map((r, i) => (
             <li key={`f${i}`}>{r}</li>
           ))}
+          {item.garmentSource && <li className="source-line">Measurements source: {item.garmentSource}</li>}
           {score.style.matched.length > 0 && <li>Matches styles: {score.style.matched.join(', ')}</li>}
           {score.complements.map((c) => (
             <li key={`c${c.name}`} className="good-line">

@@ -530,3 +530,106 @@ button.ghost {
   width: 20px;
   height: 20px;
 }
+
+.outfits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .outfits {
+    grid-template-columns: 1fr;
+  }
+}
+
+.outfit-card {
+  padding: 12px;
+  gap: 10px;
+}
+
+.outfit-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.outfit-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.outfit-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #e9e4da;
+  display: block;
+}
+
+.outfit-img.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.outfit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slot-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.piece-name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.outfit-info .meta {
+  font-size: 11px;
+}
+
+.chip.new-chip {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #f0f4ec;
+}
+
+.small-link {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.outfit-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.outfit-cost {
+  font-weight: 600;
+}
+
+.outfit-cost.owned-all {
+  color: var(--good);
+}
+
+.source-line {
+  color: var(--warn);
+}

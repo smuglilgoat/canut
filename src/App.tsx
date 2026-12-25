@@ -3,9 +3,10 @@ import { api } from './api';
 import ProfileView from './ProfileView';
 import WardrobeView from './WardrobeView';
 import HuntsView from './HuntsView';
+import OutfitsView from './OutfitsView';
 import type { Candidate, CandidateStatus, Hunt, Profile, WardrobeItem } from './types';
 
-type Tab = 'profile' | 'wardrobe' | 'hunts';
+type Tab = 'profile' | 'wardrobe' | 'hunts' | 'outfits';
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('profile');
@@ -64,12 +65,16 @@ export default function App() {
           <button className={tab === 'hunts' ? 'active' : ''} onClick={() => setTab('hunts')}>
             Hunts ({hunts.length})
           </button>
+          <button className={tab === 'outfits' ? 'active' : ''} onClick={() => setTab('outfits')}>
+            Outfits
+          </button>
         </nav>
       </header>
       <main>
         {tab === 'profile' && <ProfileView profile={profile} onChange={setProfile} />}
         {tab === 'wardrobe' && <WardrobeView wardrobe={wardrobe} onReload={loadWardrobe} />}
         {tab === 'hunts' && <HuntsView profile={profile} wardrobe={wardrobe} hunts={hunts} onStatus={setStatus} />}
+        {tab === 'outfits' && <OutfitsView profile={profile} wardrobe={wardrobe} hunts={hunts} />}
       </main>
     </div>
   );

@@ -47,4 +47,6 @@ npm run build
 }
 ```
 
-`garment` values in cm; `pitToPit` and `waist` are flat half-measures. Scoring lives in `src/scoring.ts` and recomputes live in the UI from profile + wardrobe + candidate tags.
+`garment` values in cm; `pitToPit` and `waist` are flat half-measures. Optional `garmentSource` says where the numbers came from (seller measurements, brand size chart lookup, …) and is shown on the card. Scoring lives in `src/scoring.ts` and recomputes live in the UI from profile + wardrobe + candidate tags.
+
+The **Outfits** tab assembles full fits (outerwear + top + bottom + shoes) from your wardrobe and non-dismissed hunt finds; retired wardrobe pieces (`retired: true`, e.g. items that don't fit or sizing references) are excluded from matching and outfits.

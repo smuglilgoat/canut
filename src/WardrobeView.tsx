@@ -13,9 +13,10 @@ type FormState = {
   styleTags: string;
   notes: string;
   photos: string[];
+  retired: boolean;
 };
 
-const EMPTY: FormState = { kind: 'item', name: '', category: '', colour: '', brand: '', size: '', styleTags: '', notes: '', photos: [] };
+const EMPTY: FormState = { kind: 'item', name: '', category: '', colour: '', brand: '', size: '', styleTags: '', notes: '', photos: [], retired: false };
 const splitList = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean);
 
 const toDataUrl = (f: File) =>
@@ -93,6 +94,10 @@ export default function WardrobeView({ wardrobe, onReload }: { wardrobe: Wardrob
             Notes
             <textarea rows={2} value={form.notes} onChange={(e) => patch({ notes: e.target.value })} />
           </label>
+          <label className="inline span2">
+            <input type="checkbox" checked={form.retired} onChange={(e) => patch({ retired: e.target.checked })} />
+            Retired / reference only — doesn't fit or not worn; excluded from matching and outfit suggestions
+          </label>
           <label className="span2">
             Photos
             <input
@@ -142,7 +147,10 @@ export default function WardrobeView({ wardrobe, onReload }: { wardrobe: Wardrob
               <div className="card-body">
                 <div className="card-top">
                   <strong>{w.name}</strong>
-                  <span className="chip">{w.kind === 'outfit' ? 'outfit' : w.category || 'item'}</span>
+                  <div className="chips">
+                    {w.retired && <span className="chip bad">retired</span>}
+                    <span className="chip">{w.kind === 'outfit' ? 'outfit' : w.category || 'item'}</span>
+                  </div>
                 </div>
                 <p className="meta">
                   {[w.colour, w.brand, w.size].filter(Boolean).join(' · ')}
@@ -171,6 +179,7 @@ export default function WardrobeView({ wardrobe, onReload }: { wardrobe: Wardrob
                         styleTags: w.styleTags.join(', '),
                         notes: w.notes,
                         photos: w.photos,
+                        retired: !!w.retired,
                       })
                     }
                   >

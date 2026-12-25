@@ -53,7 +53,7 @@ function evaluateFit(candidate: Candidate, m: Measurements, profile: Profile) {
         else push('chest', 'uncertain', `Chest ease ${cm(ease)} is ${ease < 8 ? 'tight for layering' : 'roomy'}`);
       }
     }
-    abs('length', g.length, m.jacketLength, 'your target', 5, 10, 'Length');
+    if (group === 'outerwear') abs('length', g.length, m.jacketLength, 'your target', 5, 10, 'Length');
     abs('sleeve', g.sleeve, m.sleeve, 'your sleeve', 3, 6, 'Sleeve');
     abs('shoulder', g.shoulder, m.shoulders, 'your shoulders', 4, 7, 'Shoulder width');
   } else if (group === 'bottom') {
@@ -97,6 +97,15 @@ function evaluateFit(candidate: Candidate, m: Measurements, profile: Profile) {
   return { verdict, score, reasons };
 }
 
+/** Active style ids matched by a set of tags (tag may be a style id, name or keyword). */
+export function matchedStyleIds(tags: string[], profile: Profile): string[] {
+  const lower = tags.map((t) => t.toLowerCase());
+  return profile.styles
+    .filter((s) => s.weight > 0)
+    .filter((s) => [s.id, s.name, ...s.keywords].some((k) => lower.includes(k.toLowerCase())))
+    .map((s) => s.id);
+}
+
 function evaluateStyle(candidate: Candidate, profile: Profile) {
   const tags = (candidate.styleTags ?? []).map((t) => t.toLowerCase());
   const active = profile.styles.filter((s) => s.weight > 0);
@@ -126,7 +135,7 @@ export function scoreCandidate(candidate: Candidate, profile: Profile, wardrobe:
   const complements: Array<{ name: string; reason: string }> = [];
   const upgrades: Array<{ name: string; reason: string }> = [];
   for (const item of wardrobe) {
-    if (item.kind !== 'item') continue;
+    if (item.kind !== 'item' || item.retired) continue;
     const shared = item.styleTags.filter((t) => candidateTags.has(t.toLowerCase()));
     if (shared.length === 0) continue;
     const itemGroup = categoryGroup(item.category || item.name);

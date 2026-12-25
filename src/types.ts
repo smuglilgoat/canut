@@ -49,6 +49,7 @@ export type WardrobeItem = {
   styleTags: string[];
   notes: string;
   photos: string[]; // /uploads/... paths or URLs
+  retired?: boolean; // sizing reference / doesn't fit — excluded from matching & outfits
   createdAt: string;
 };
 
@@ -73,6 +74,7 @@ export type Candidate = {
   colour?: string;
   styleTags?: string[];
   garment?: GarmentMeasurements;
+  garmentSource?: string; // where garment/size numbers came from (seller, brand size chart, ...)
   notes?: string;
   status?: CandidateStatus;
 };
