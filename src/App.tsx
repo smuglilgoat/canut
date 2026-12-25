@@ -71,25 +71,25 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>Canut</h1>
-        <span className="sub">Vinted thread-finder</span>
+        <div className="fx-name">CANUT / FICHE</div>
         <nav>
           <button className={tab === 'profile' ? 'active' : ''} onClick={() => setTab('profile')}>
-            Profile
+            01 Profile
           </button>
           <button className={tab === 'wardrobe' ? 'active' : ''} onClick={() => setTab('wardrobe')}>
-            Wardrobe ({wardrobe.length})
+            02 Wardrobe ({wardrobe.length})
           </button>
           <button className={tab === 'hunts' ? 'active' : ''} onClick={() => setTab('hunts')}>
-            Hunts ({hunts.length})
+            03 Hunts ({hunts.length})
           </button>
           <button className={tab === 'outfits' ? 'active' : ''} onClick={() => setTab('outfits')}>
-            Outfits
+            04 Outfits
           </button>
           <button className={tab === 'watches' ? 'active' : ''} onClick={() => setTab('watches')}>
-            Watches ({watches.length})
+            05 Watches ({watches.length})
           </button>
         </nav>
+        <div className="fx-meta">VINTED.FR · EUR</div>
       </header>
       <main>
         {tab === 'profile' && <ProfileView profile={profile} onChange={setProfile} brandSizes={brandSizes} onDeleteBrandSize={deleteBrandSize} />}
